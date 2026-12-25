@@ -267,6 +267,21 @@ select.input-elegant {
   box-shadow: 0 10px 28px rgba(180, 130, 40, 0.18);
 }
 
+.menu-card--daily-quiz {
+  flex-direction: column;
+  gap: 2px;
+  min-height: 64px;
+  border-color: rgba(80, 150, 110, 0.9);
+  background: linear-gradient(180deg, #f3fbf6 0%, #d9f0e2 100%);
+  color: #1a4a30;
+  font-weight: 700;
+}
+
+.menu-card--daily-quiz:hover {
+  border-color: #4f9a6c;
+  box-shadow: 0 10px 28px rgba(40, 120, 70, 0.16);
+}
+
 /* セッション画面 */
 .session-page {
   max-width: 720px;

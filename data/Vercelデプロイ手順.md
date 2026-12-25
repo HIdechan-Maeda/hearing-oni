@@ -94,8 +94,11 @@ git push origin main
 | `data/SUPABASE_profiles_protect_role.sql` | `role` の自己昇格防止 |
 | `data/SUPABASE_RLS_questions_core.sql` | 問題はログイン必須 |
 | `data/SUPABASE_fix_leaderboard_security_invoker.sql` | ランキング RPC の Linter 0029 対応 |
+| `data/SUPABASE_daily_quiz.sql` | 毎日の小テスト（設定・日次セット・受験記録） |
 
 Vercel に **`SUPABASE_SERVICE_ROLE_KEY`** が無いと新規登録 API が動きません（`.env.example` 参照）。
+
+毎日の小テストを自動作成する場合は、Vercel に **`OPENAI_API_KEY`** と **`CRON_SECRET`** も設定し、再デプロイしてください。Cron は日本時間の朝 6:00（UTC 21:00）に `/api/cron/daily-quiz` を呼びます。
 
 **推奨（登録迂回の完全防止）:** Supabase Dashboard → **Authentication** → **Sign In / Providers** → Email で、クライアントからの新規登録（Sign ups）を **無効** にする。登録はアプリの `/api/signup`（service_role）のみが行います。
 

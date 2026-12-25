@@ -563,6 +563,8 @@ export default function TeacherDashboardPage() {
         {" · "}
         <Link href="/teacher/questions-generate">OpenAI 問題生成</Link>
         {" · "}
+        <Link href="/teacher/daily-quiz">毎日の小テスト</Link>
+        {" · "}
         <Link href="/teacher/x-post">X スレッド投稿</Link>
       </p>
       <p style={{ fontSize: 12, color: "#1a2d42", marginTop: 8, lineHeight: 1.55, maxWidth: 720 }}>

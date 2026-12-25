@@ -4,6 +4,7 @@ import { useEffect, useMemo, useRef, useState } from "react";
 import { supabase } from "../lib/supabaseClient";
 import Link from "next/link";
 import { CohortRankSummary } from "../components/CohortRankSummary";
+import { DailyQuizHomeCard } from "../components/DailyQuizHomeCard";
 import { HomeAnnouncement } from "../components/HomeAnnouncement";
 import { isStudentProfileComplete } from "../lib/profileComplete";
 import { fetchProfileRow } from "../lib/fetchProfileRow";
@@ -710,6 +711,8 @@ export default function HomePage() {
             </div>
           )}
 
+          {!isTeacher && profileLoaded && studentProfileOk && <DailyQuizHomeCard enabled />}
+
           {!isTeacher && profileLoaded && studentProfileOk && <CohortRankSummary enabled />}
 
           {!isTeacher && profileLoaded && (
@@ -915,6 +918,14 @@ export default function HomePage() {
                 ランキング
                 <span style={{ display: "block", fontSize: 11, fontWeight: 500, opacity: 0.9, marginTop: 4 }}>
                   所属・学年グループ
+                </span>
+              </Link>
+            )}
+            {!isTeacher && (
+              <Link href="/daily-quiz" className="menu-card menu-card--daily-quiz">
+                今日の小テスト
+                <span style={{ display: "block", fontSize: 11, fontWeight: 500, opacity: 0.9, marginTop: 4 }}>
+                  毎日更新
                 </span>
               </Link>
             )}
