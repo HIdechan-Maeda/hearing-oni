@@ -109,10 +109,10 @@ export default function TeacherDailyQuizPage() {
     };
     setGenerating(false);
     if (!res.ok) {
-      setMsg(body.message || body.error || "作成に失敗しました。");
+      setMsg(body.message || body.error || "出題セットの作成に失敗しました。");
       return;
     }
-    setMsg(body.skipped ? "今日の小テストはすでにあります。" : "今日の小テストを作成しました。");
+    setMsg(body.skipped ? "今日の小テストはすでにあります。" : "今日の小テストを questions_core から選びました。");
     await load();
   };
 
@@ -125,8 +125,8 @@ export default function TeacherDailyQuizPage() {
       </p>
       <h1>毎日の小テスト</h1>
       <p style={{ fontSize: 13, color: "#1a2d42", lineHeight: 1.55, maxWidth: 720 }}>
-        毎日、OpenAI で小テスト問題を自動作成し、学生ホームに「今日の小テスト」として出します。
-        自動作成には Vercel の Cron と環境変数 <code>CRON_SECRET</code> が必要です。初回は{" "}
+        毎日、<code>questions_core</code> から小テスト問題を選び、学生ホームに「今日の小テスト」として出します。
+        自動出題には Vercel の Cron と環境変数 <code>CRON_SECRET</code> が必要です。初回は{" "}
         <code>data/SUPABASE_daily_quiz.sql</code> を Supabase で実行してください。
       </p>
 
@@ -135,14 +135,14 @@ export default function TeacherDailyQuizPage() {
 
       {settings && (
         <section style={{ marginTop: 16, padding: 16, borderRadius: 12, background: "#fff", border: "1px solid #c5ddf5" }}>
-          <h2 style={{ fontSize: 16, marginTop: 0 }}>自動作成の設定</h2>
+          <h2 style={{ fontSize: 16, marginTop: 0 }}>自動出題の設定</h2>
           <label style={{ display: "flex", gap: 8, alignItems: "center", marginBottom: 12 }}>
             <input
               type="checkbox"
               checked={settings.enabled}
               onChange={(e) => setSettings({ ...settings, enabled: e.target.checked })}
             />
-            毎日、自動で小テストを作成する
+            毎日、自動で小テストを出題する
           </label>
           <div style={{ marginBottom: 12 }}>
             <div style={{ fontSize: 12, fontWeight: 600, marginBottom: 4 }}>問題数</div>
@@ -235,11 +235,11 @@ export default function TeacherDailyQuizPage() {
             {todayQuiz.error_message ? ` ／ ${todayQuiz.error_message}` : ""}
           </p>
         ) : (
-          <p style={{ fontSize: 14 }}>まだ作成されていません。</p>
+          <p style={{ fontSize: 14 }}>まだ出題されていません。</p>
         )}
         <div style={{ display: "flex", gap: 8, flexWrap: "wrap" }}>
           <button type="button" onClick={() => void generateNow(false)} disabled={generating} style={{ padding: "8px 16px" }}>
-            {generating ? "作成中..." : "今日の小テストを今すぐ作成"}
+            {generating ? "選んでいます..." : "今日の小テストを今すぐ選ぶ"}
           </button>
           {todayQuiz?.status === "ready" && (
             <button type="button" onClick={() => void generateNow(true)} disabled={generating} style={{ padding: "8px 16px" }}>
@@ -250,7 +250,7 @@ export default function TeacherDailyQuizPage() {
       </section>
 
       <section style={{ marginTop: 24 }}>
-        <h2 style={{ fontSize: 16 }}>最近の作成履歴</h2>
+        <h2 style={{ fontSize: 16 }}>最近の出題履歴</h2>
         <div style={{ overflowX: "auto" }}>
           <table style={{ borderCollapse: "collapse", width: "100%", minWidth: 520, fontSize: 13 }}>
             <thead>

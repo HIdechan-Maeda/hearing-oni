@@ -40,8 +40,8 @@ CREATE TABLE IF NOT EXISTS public.daily_quiz_attempts (
   PRIMARY KEY (user_id, quiz_date)
 );
 
-COMMENT ON TABLE public.daily_quiz_settings IS '毎日の小テスト自動作成の設定（1行のみ）';
-COMMENT ON TABLE public.daily_quizzes IS '日付ごとの小テスト。question_ids は questions_core.id';
+COMMENT ON TABLE public.daily_quiz_settings IS '毎日の小テスト自動出題の設定（1行のみ）';
+COMMENT ON TABLE public.daily_quizzes IS '日付ごとの小テスト。question_ids は既存の questions_core.id';
 COMMENT ON TABLE public.daily_quiz_attempts IS '受講生ごとの日次小テスト完了記録';
 
 ALTER TABLE public.daily_quiz_settings ENABLE ROW LEVEL SECURITY;

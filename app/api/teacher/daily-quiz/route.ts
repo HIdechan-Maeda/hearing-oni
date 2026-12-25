@@ -13,7 +13,7 @@ import { generateDailyQuiz, loadDailyQuizSettings } from "@/lib/dailyQuizGenerat
 import { isQuestionGenerateDomainKey } from "@/lib/openaiGeneratedQuestions";
 
 export const runtime = "nodejs";
-export const maxDuration = 60;
+export const maxDuration = 30;
 
 type SettingsBody = {
   enabled?: boolean;

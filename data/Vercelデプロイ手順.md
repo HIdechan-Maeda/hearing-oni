@@ -98,7 +98,7 @@ git push origin main
 
 Vercel に **`SUPABASE_SERVICE_ROLE_KEY`** が無いと新規登録 API が動きません（`.env.example` 参照）。
 
-毎日の小テストを自動作成する場合は、Vercel に **`OPENAI_API_KEY`** と **`CRON_SECRET`** も設定し、再デプロイしてください。Cron は日本時間の朝 6:00（UTC 21:00）に `/api/cron/daily-quiz` を呼びます。
+毎日の小テストを自動出題する場合は、Vercel に **`CRON_SECRET`** を設定し、再デプロイしてください。問題は `questions_core` から選びます。Cron は日本時間の朝 6:00（UTC 21:00）に `/api/cron/daily-quiz` を呼びます。
 
 **推奨（登録迂回の完全防止）:** Supabase Dashboard → **Authentication** → **Sign In / Providers** → Email で、クライアントからの新規登録（Sign ups）を **無効** にする。登録はアプリの `/api/signup`（service_role）のみが行います。
 

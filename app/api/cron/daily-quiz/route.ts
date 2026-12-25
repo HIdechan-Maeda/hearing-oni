@@ -3,7 +3,7 @@ import { createSupabaseAdmin } from "@/lib/supabaseAdmin";
 import { generateDailyQuiz } from "@/lib/dailyQuizGenerate";
 
 export const runtime = "nodejs";
-export const maxDuration = 60;
+export const maxDuration = 30;
 
 function cronAuthorized(req: Request): boolean {
   const secret = (process.env.CRON_SECRET ?? "").trim();
@@ -12,7 +12,7 @@ function cronAuthorized(req: Request): boolean {
   return auth === `Bearer ${secret}`;
 }
 
-/** Vercel Cron から毎日呼ばれる。設定がオンのときだけ今日の小テストを作る。 */
+/** Vercel Cron から毎日呼ばれる。設定がオンのときだけ questions_core から今日の小テストを選ぶ。 */
 export async function GET(req: Request) {
   if (!cronAuthorized(req)) {
     return NextResponse.json({ error: "unauthorized" }, { status: 401 });
